@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.streamlit/secrets.toml
+project_docs/*.pdf
+.local/
+data/benchmark_charts.html

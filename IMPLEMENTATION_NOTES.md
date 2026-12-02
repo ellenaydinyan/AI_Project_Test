@@ -35,7 +35,9 @@ Playback uses Streamlit 1.44.1 timed fragments, with one increment per tick. The
 5. Compute Held–Karp for 10-location maps only. Hit tolerance is relative `1e-9` or absolute `1e-8`. Zero-distance instances report 0% improvement when starting distance is zero and 0% gap if the returned and exact distances match.
 6. Summarize by size and method with count, mean, sample standard deviation, minimum and maximum for the numeric measures. Optimal-hit rate is the mean of available hit indicators within each size/method group. The paired report subtracts the selected reference distance within each map/trial before aggregating.
 
-Raw output records map/trial IDs, seeds, both tour permutations, parameter values, distances, timing, effort, accepted moves and termination. The delivered results contain all **1,200** rows. `methodology.json` records the generating environment. Use the **Prepare offline charts** button or `python -m experiments.run --output .local/report --plots` to generate an interactive HTML artifact for Deliverable 4.
+Raw output records map/trial IDs, seeds, both tour permutations, parameter values, distances, timing, effort, accepted moves and termination. The delivered results contain all **1,200** rows. `methodology.json` records the generating environment. A supplementary budget experiment for the final report reruns the 50-, 100- and 200-location maps with three paired trials per map at 80,000, 320,000 and 1,000,000 evaluations, refitting annealing's cooling to each budget (`python -m experiments.budget_sweep`, 648 rows in `data/budget_sweep/budget_sweep.csv`). Its trial seeds come from the same master seed but a shorter sequence, so its starting tours differ from the main benchmark's. `python -m experiments.report_figures` redraws the report's three figures into `report/`.
+
+Use the **Prepare offline charts** button or `python -m experiments.run --output .local/report --plots` to generate an interactive HTML artifact for Deliverable 4.
 
 ## Interface choices
 

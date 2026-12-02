@@ -20,7 +20,7 @@ from .state import Batch, Specification, execute, invalidate_fixed_start, load_s
 def settings_panel() -> None:
     with st.sidebar:
         st.divider()
-        st.markdown("**Run settings**")
+        st.markdown('<div class="nav-label">Run settings</div>', unsafe_allow_html=True)
         st.multiselect("Algorithms", ALGORITHMS, key="methods")
         st.selectbox("Neighborhood", ("Swap", "2-opt"), key="operator")
         st.selectbox("Starting tour", ("Random", "Nearest Neighbor"), key="initialization",

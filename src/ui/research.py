@@ -32,10 +32,11 @@ def experiments_page() -> None:
         except FileNotFoundError:
             st.error("Saved results are unavailable. Generate them with python -m experiments.run.")
         else:
-            a, b, c = st.columns(3)
-            a.metric("Random maps", metadata["maps"])
-            b.metric("Paired trials per map", metadata["trials_per_map"])
-            c.metric("Recorded algorithm runs", len(results))
+            for column, (label, value) in zip(st.columns(3), (
+                ("Random maps", metadata["maps"]), ("Paired trials per map", metadata["trials_per_map"]),
+                ("Recorded algorithm runs", len(results)),
+            )):
+                column.container(border=True).metric(label, value)
             settings = metadata["settings"]
             st.caption(
                 f"{settings['operator']} · {settings['budget']:,} evaluations per method · "
